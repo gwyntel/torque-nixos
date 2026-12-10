@@ -1,0 +1,26 @@
+# Nix build outputs
+result
+result-*
+
+# Deployment artifacts and local data
+*.tar
+*.tar.*
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.zst
+
+# Credentials and local environment
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# Editor and runtime noise
+.DS_Store
+__pycache__/
+*.py[cod]
+.direnv/
