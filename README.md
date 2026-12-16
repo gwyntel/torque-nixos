@@ -6,7 +6,7 @@ unprivileged Proxmox VE LXC container. It provides:
 - a loopback-only Python HTTP capture backend on `127.0.0.1:8467`;
 - SQLite hot storage plus a hydrated, compressed cold-history archive;
 - a nightly archive-rotation timer;
-- a weekly paired-backup timer;
+- a daily paired-backup timer, ordered after archive rotation and retaining seven local generations;
 - systemd sandboxing and fail-closed startup conditions;
 - an in-container profile-init fix for Proxmox LXC images; and
 - static contract tests plus a public-release disclosure audit.
@@ -23,7 +23,8 @@ torque/
   image.nix                  nixos-generators proxmox-lxc entry point
   configuration.nix          in-container nixos-rebuild entry point
   rotate.sh                  nightly archive rotation wrapper
-  backup.sh                  weekly paired-backup wrapper
+  backup.sh                  daily paired-backup and retention wrapper
+  prune_backups.py           verified-pair retention helper
 modules/
   proxmox-lxc-profile-init.nix
 tests/

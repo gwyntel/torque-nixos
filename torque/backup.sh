@@ -29,3 +29,4 @@ if [ -n "$previous" ]; then
 fi
 
 python3 /opt/torque/torque_backup_pair.py --backup-dir "$destination" "${args[@]}"
+python3 /opt/torque/prune_backups.py --root "$backup_root" --keep 7

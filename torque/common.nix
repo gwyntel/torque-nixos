@@ -113,8 +113,8 @@ in
 
   systemd.services.torque-backup = {
     description = "Verified Torque hot/cold backup pair";
-    wants = [ "torque-capture.service" ];
-    after = [ "torque-capture.service" ];
+    wants = [ "torque-capture.service" "torque-archive.service" ];
+    after = [ "torque-capture.service" "torque-archive.service" ];
     environment = {
       TORQUE_DB_PATH = env.TORQUE_DB_PATH;
       TORQUE_ARCHIVE_ZST = env.TORQUE_ARCHIVE_ZST;
@@ -122,10 +122,11 @@ in
       TORQUE_ROTATION_LOCK = "/var/lib/torque/.rotation.lock";
       TORQUE_HYDRATED_RECEIPT = "/run/torque/hydrated.json";
     };
-    # 與輪替共握 root 之鎖；終庫及備份碼未備，則不起
+    # 與輪替共握鎖；待輪替完成再備，前單世代始可承繼
     unitConfig.ConditionPathExists = [
       "/opt/torque/torque_backup_pair.py"
       "/opt/torque/pairlib.py"
+      "/opt/torque/prune_backups.py"
       "/var/lib/torque/data/torque.db"
     ];
     serviceConfig = {
@@ -146,8 +147,8 @@ in
   systemd.timers.torque-backup = {
     wantedBy = [ "timers.target" ];
     timerConfig = {
-      OnCalendar = "Wed *-*-* 05:15:00 UTC";
-      Persistent = true;
+      OnCalendar = "*-*-* 05:00:00 UTC";
+      Persistent = false;
     };
   };
 

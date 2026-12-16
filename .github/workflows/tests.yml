@@ -16,5 +16,7 @@ jobs:
         run: bash tests/test_torque_config.sh
       - name: Init rewrite safety
         run: bash tests/test_lxc_init_rewrite.sh
+      - name: Backup retention tests
+        run: python3 -m unittest discover -s tests -p 'test_prune_backups.py' -v
       - name: Public-release audit
         run: python3 tests/test_public_release.py --self-test
