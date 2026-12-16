@@ -113,7 +113,7 @@ in
 
   systemd.services.torque-backup = {
     description = "Verified Torque hot/cold backup pair";
-    wants = [ "torque-capture.service" "torque-archive.service" ];
+    wants = [ "torque-capture.service" ];
     after = [ "torque-capture.service" "torque-archive.service" ];
     environment = {
       TORQUE_DB_PATH = env.TORQUE_DB_PATH;

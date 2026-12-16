@@ -63,8 +63,9 @@ from pathlib import Path
 text = Path('torque/common.nix').read_text()
 service = text.split('systemd.services.torque-backup = {', 1)[1].split('\n  };', 1)[0]
 timer = text.split('systemd.timers.torque-backup = {', 1)[1].split('\n  };', 1)[0]
-assert '"torque-archive.service"' in service, 'backup must want archive rotation'
-assert service.index('wants =') < service.index('after =')
+assert 'after = [ "torque-capture.service" "torque-archive.service" ];' in service
+assert 'wants = [ "torque-capture.service" ];' in service
+assert 'torque-archive.service' not in service.split('wants =', 1)[1].split(';', 1)[0]
 assert 'OnCalendar = "*-*-* 05:00:00 UTC";' in timer
 assert 'Persistent = false;' in timer, 'avoid catch-up racing archive timer'
 PY
